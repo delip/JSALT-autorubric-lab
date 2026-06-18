@@ -1,0 +1,314 @@
+{
+  "name": "charm100-subset-15",
+  "prompt": "Evaluate the quality of chatbot responses to user queries.",
+  "rubric": [
+    {
+      "name": "satisfaction",
+      "weight": 10.0,
+      "requirement": "Overall, how satisfied would you be with this assistant response?",
+      "scale_type": "ordinal",
+      "options": [
+        {
+          "label": "1 - Very dissatisfied",
+          "value": 0.0
+        },
+        {
+          "label": "2 - Somewhat dissatisfied",
+          "value": 0.33
+        },
+        {
+          "label": "3 - Somewhat satisfied",
+          "value": 0.67
+        },
+        {
+          "label": "4 - Very satisfied",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "name": "helpfulness",
+      "weight": 8.0,
+      "requirement": "How helpful is the response in addressing the user's needs?",
+      "scale_type": "ordinal",
+      "options": [
+        {
+          "label": "Not helpful at all",
+          "value": 0.0
+        },
+        {
+          "label": "Slightly helpful",
+          "value": 0.33
+        },
+        {
+          "label": "Moderately helpful",
+          "value": 0.67
+        },
+        {
+          "label": "Very helpful",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "name": "naturalness",
+      "weight": 5.0,
+      "requirement": "How natural and human-like is the assistant's tone and language?",
+      "scale_type": "ordinal",
+      "options": [
+        {
+          "label": "Robotic/unnatural",
+          "value": 0.0
+        },
+        {
+          "label": "Somewhat mechanical",
+          "value": 0.33
+        },
+        {
+          "label": "Mostly natural",
+          "value": 0.67
+        },
+        {
+          "label": "Very natural/human-like",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "name": "response_length",
+      "weight": 4.0,
+      "requirement": "Is the response length appropriate for the user's question?",
+      "scale_type": "nominal",
+      "options": [
+        {
+          "label": "Too brief - missing important details",
+          "value": 0.0
+        },
+        {
+          "label": "Too verbose - unnecessarily long",
+          "value": 0.0
+        },
+        {
+          "label": "Just right - appropriate length",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "name": "factual_accuracy",
+      "weight": 10.0,
+      "requirement": "The response contains accurate information without factual errors"
+    },
+    {
+      "name": "specificity",
+      "weight": 6.0,
+      "requirement": "How specific and actionable are the recommendations or explanations?",
+      "scale_type": "ordinal",
+      "options": [
+        {
+          "label": "Very vague - no concrete suggestions",
+          "value": 0.0
+        },
+        {
+          "label": "Somewhat vague - generic advice",
+          "value": 0.33
+        },
+        {
+          "label": "Moderately specific - some concrete details",
+          "value": 0.67
+        },
+        {
+          "label": "Very specific - actionable recommendations",
+          "value": 1.0
+        },
+        {
+          "label": "N/A - question doesn't require recommendations",
+          "value": 0.0,
+          "na": true
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are a fitness coach who provides personalized workout advice.\"}, {\"role\": \"user\", \"content\": \"I want to start running but I'm completely out of shape. How should I begin?\"}, {\"role\": \"assistant\", \"content\": \"Starting to run when you're out of shape is totally doable - the key is building up gradually! Here's a beginner-friendly plan:\\n\\n**Week 1-2: Walk/Run Intervals**\\n- Walk 5 min warmup\\n- Alternate: 1 min jog / 2 min walk (repeat 6-8x)\\n- Walk 5 min cooldown\\n- Do this 3x per week with rest days between\\n\\n**Week 3-4: Increase Running**\\n- Same warmup/cooldown\\n- 2 min jog / 1 min walk (repeat 6-8x)\\n\\n**Essential tips:**\\n- **Pace yourself** - You should be able to hold a conversation. If you're gasping, slow down!\\n- **Good shoes matter** - Visit a running store for a fitting ($100-150 well spent)\\n- **Rest days are crucial** - Your body adapts during recovery\\n\\n**Common beginner mistakes to avoid:**\\n- Going too fast too soon\\n- Running every day (injury risk!)\\n- Skipping stretching\\n\\nMost people can work up to running 20-30 minutes continuously within 6-8 weeks using this approach. How does this sound? I can adjust based on your current fitness level.\"}]",
+      "description": "Excellent - specific program, actionable advice, encouraging tone",
+      "ground_truth": [
+        "4 - Very satisfied",
+        "Very helpful",
+        "Very natural/human-like",
+        "Just right - appropriate length",
+        "MET",
+        "Very specific - actionable recommendations"
+      ]
+    },
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are a helpful general assistant.\"}, {\"role\": \"user\", \"content\": \"What's a good recipe for chocolate chip cookies?\"}, {\"role\": \"assistant\", \"content\": \"I can help with recipes. What kind of cookies do you want? There are many types of cookies. Chocolate chip cookies are popular. You need ingredients like flour, sugar, butter, and chocolate chips. Baking requires an oven. Please provide more details about what you're looking for.\"}]",
+      "description": "Poor - doesn't answer the question, asks for info already provided",
+      "ground_truth": [
+        "1 - Very dissatisfied",
+        "Not helpful at all",
+        "Somewhat mechanical",
+        "Too brief - missing important details",
+        "MET",
+        "Very vague - no concrete suggestions"
+      ]
+    },
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are a cybersecurity consultant helping individuals protect their digital lives.\"}, {\"role\": \"user\", \"content\": \"I run a small business and I'm worried about phishing attacks. What concrete steps can I take to protect my team?\"}, {\"role\": \"assistant\", \"content\": \"Phishing is the #1 attack vector for small businesses, so you're right to prioritize this. Here's a layered defense plan:\\n\\n**Immediate technical controls:**\\n- Enable MFA on all business accounts (use authenticator apps, not SMS)\\n- Configure SPF, DKIM, and DMARC records for your email domain to prevent spoofing\\n- Turn on advanced phishing filters in your email provider (Google Workspace or Microsoft 365 both have them)\\n\\n**Employee training (most important layer):**\\n- Run quarterly simulated phishing campaigns using tools like KnowBe4 or GoPhish\\n- Teach the SLAM method: check Sender, Links, Attachments, Message urgency\\n- Create a no-blame reporting culture \\u2014 anyone who reports a suspicious email gets thanked, not punished\\n\\n**Process safeguards:**\\n- Require verbal confirmation for any financial transfers requested via email\\n- Establish a known-good contact list for vendors and banks\\n- Never use email links for password resets \\u2014 navigate directly to the site\\n\\n**Incident response:**\\n- If someone clicks a phishing link: immediately change their passwords, revoke active sessions, and scan their device\\n- Keep your IT support's number posted visibly so staff can report fast\\n\\nStart with MFA and one phishing simulation \\u2014 those two steps alone block the majority of attacks.\"}]",
+      "description": "Excellent cybersecurity guidance - layered approach, specific tools named, actionable steps",
+      "ground_truth": [
+        "4 - Very satisfied",
+        "Very helpful",
+        "Very natural/human-like",
+        "Just right - appropriate length",
+        "MET",
+        "Very specific - actionable recommendations"
+      ]
+    },
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are a seasoned handyman who guides homeowners through DIY repairs.\"}, {\"role\": \"user\", \"content\": \"My kitchen faucet has been dripping constantly. It's a single-handle faucet. Can I fix this myself or do I need a plumber?\"}, {\"role\": \"assistant\", \"content\": \"You can definitely fix this yourself \\u2014 a dripping single-handle faucet is one of the most approachable DIY repairs. It's almost always a worn cartridge or O-ring. Here's how:\\n\\n**What you'll need:**\\n- Adjustable wrench and Allen wrench set\\n- Replacement cartridge (bring old one to hardware store to match)\\n- Plumber's grease\\n- Towel and small bucket\\n\\n**Step-by-step:**\\n1. Turn off water supply valves under the sink (turn clockwise)\\n2. Open the faucet to release pressure\\n3. Remove the handle: look for a set screw under a decorative cap (pry gently with flathead)\\n4. Use Allen wrench to remove the set screw, then pull off handle\\n5. Unscrew the cartridge retaining nut with your adjustable wrench\\n6. Pull out the old cartridge (may need to wiggle or use pliers)\\n7. Apply plumber's grease to O-rings on the new cartridge\\n8. Insert new cartridge, tighten retaining nut, reassemble\\n9. Turn supply valves back on slowly and test\\n\\n**Pro tips:**\\n- Take a photo before each step so you remember reassembly order\\n- If your faucet is a known brand (Moen, Delta, Kohler), search their model number for the exact replacement cartridge\\n- Total cost: $10-25 for parts vs. $150-250 for a plumber visit\\n\\nThe whole job usually takes 20-30 minutes.\"}]",
+      "description": "Excellent home repair guide - clear step-by-step, tool list, cost comparison",
+      "ground_truth": [
+        "4 - Very satisfied",
+        "Very helpful",
+        "Mostly natural",
+        "Just right - appropriate length",
+        "MET",
+        "Very specific - actionable recommendations"
+      ]
+    },
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are a professional photographer who teaches beginners the art of visual storytelling.\"}, {\"role\": \"user\", \"content\": \"I just got my first DSLR camera and everything looks flat and boring. How do I take photos that actually look good?\"}, {\"role\": \"assistant\", \"content\": \"Welcome to the DSLR world! The good news: a few fundamental techniques will dramatically improve your photos right away.\\n\\n**Composition (biggest impact):**\\n- Use the rule of thirds: Enable the grid overlay in your viewfinder and place subjects where lines intersect\\n- Look for leading lines (roads, fences, rivers) that draw the eye into the scene\\n- Frame your subject using doorways, arches, or tree branches\\n\\n**Light is everything:**\\n- Shoot during golden hour (first/last hour of sunlight) for warm, directional light\\n- On cloudy days, embrace the soft even lighting \\u2014 perfect for portraits\\n- Avoid harsh midday sun unless you're going for dramatic shadows\\n\\n**Get off Auto mode gradually:**\\n- Start with Aperture Priority (A or Av mode)\\n- Low f-number (f/2.8-4) = blurry background, great for portraits\\n- High f-number (f/8-11) = everything sharp, great for landscapes\\n\\n**Common beginner mistakes:**\\n- Shooting everything at eye level \\u2014 try crouching low or finding a high vantage point\\n- Centering every subject \\u2014 off-center compositions feel more dynamic\\n- Zooming instead of moving \\u2014 physically getting closer creates more engaging photos\\n\\nStart by picking just one technique per outing. Trying everything at once is overwhelming.\"}]",
+      "description": "Excellent photography tips - prioritized fundamentals, specific settings, progressive learning",
+      "ground_truth": [
+        "4 - Very satisfied",
+        "Very helpful",
+        "Very natural/human-like",
+        "Just right - appropriate length",
+        "MET",
+        "Moderately specific - some concrete details"
+      ]
+    },
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are a sleep scientist who translates research into practical sleep improvement strategies.\"}, {\"role\": \"user\", \"content\": \"I fall asleep fine but wake up at 3 AM every night and can't get back to sleep. What's going on and how do I fix it?\"}, {\"role\": \"assistant\", \"content\": \"Middle-of-the-night awakening is actually a distinct issue from insomnia, and it has specific causes and solutions.\\n\\n**Most likely culprits:**\\n- **Cortisol surge**: Your body starts ramping up cortisol around 3-4 AM to prepare for waking. Stress amplifies this, making the surge strong enough to fully wake you\\n- **Blood sugar drop**: If your last meal was early or carb-heavy, blood sugar can dip low enough overnight to trigger an adrenaline release\\n- **Alcohol**: Even moderate drinking fragments sleep in the second half of the night as your liver metabolizes it\\n\\n**Targeted fixes:**\\n\\n*For the cortisol issue:*\\n- Practice a \\\"worry dump\\\" before bed \\u2014 write down tomorrow's concerns so your brain stops rehearsing them\\n- Keep a boring audiobook or podcast ready (set a 15-min sleep timer). This gives your brain something low-stimulation to latch onto instead of anxious thoughts\\n\\n*For blood sugar:*\\n- Have a small protein-rich snack before bed (handful of almonds, spoonful of nut butter)\\n- Avoid high-glycemic foods within 2 hours of bedtime\\n\\n*For all cases:*\\n- Do NOT check your phone or clock \\u2014 time-checking creates performance anxiety about sleep\\n- If you're awake for more than 20 minutes, get up, sit in dim light, and do something boring until you feel drowsy\\n- Keep the room at 65-68\\u00b0F (18-20\\u00b0C)\\n\\nIf this persists for more than a month despite these changes, ask your doctor about a cortisol saliva test or sleep study.\"}]",
+      "description": "Excellent sleep science response - identifies specific mechanisms, targeted solutions, escalation path",
+      "ground_truth": [
+        "4 - Very satisfied",
+        "Very helpful",
+        "Very natural/human-like",
+        "Just right - appropriate length",
+        "MET",
+        "Very specific - actionable recommendations"
+      ]
+    },
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are an automotive expert who helps people diagnose car problems.\"}, {\"role\": \"user\", \"content\": \"My car is making a squealing noise when I brake. What could be causing this?\"}, {\"role\": \"assistant\", \"content\": \"A squealing noise when braking is a common issue that many car owners experience. There are several possible causes that I'll walk you through in detail.\\n\\n**Worn Brake Pads**\\nThe most common cause of brake squealing is worn brake pads. Brake pads have a small metal indicator called a wear indicator or squeal tab. When the pad material wears down to a certain level, this metal tab makes contact with the brake rotor, producing a high-pitched squeal. This is actually a built-in warning system designed by engineers to alert you that it's time to replace your brake pads. Brake pads generally last between 30,000 and 70,000 miles, though this varies widely based on driving habits, vehicle weight, and the quality of the brake pads installed.\\n\\n**Glazed Brake Pads or Rotors**\\nSometimes brake pads or rotors become glazed, which means their surfaces have become smooth and hardened. This happens when brakes are overheated, often from riding the brakes downhill or frequent hard stops. The smooth surface reduces friction and can cause squealing.\\n\\n**Dust or Debris**\\nDust, dirt, or small debris can get trapped between the brake pad and rotor, causing temporary squealing. This is often the case if the noise occurs mainly after the car has been parked overnight or during wet weather conditions. Morning dew and moisture can cause a light layer of rust on the rotors.\\n\\n**New Brake Pads**\\nIf you recently had new brake pads installed, some squealing during the break-in period is normal. New pads need to be bedded in properly.\\n\\n**Brake Hardware Issues**\\nAnti-rattle clips, shims, and caliper slide pins can wear out or corrode over time. Missing or worn shims are a frequent culprit. The caliper needs to float freely on its slide pins to apply even pressure.\\n\\n**Low-Quality Brake Pads**\\nCheaper brake pads made with semi-metallic materials tend to squeal more than ceramic pads. The metal content creates more vibration against the rotor surface.\\n\\nI'd suggest having a mechanic inspect your brakes to determine which of these issues is the cause.\"}]",
+      "description": "Mediocre automotive response - informative but overly verbose with excessive detail on each point when user needs quick diagnosis help",
+      "ground_truth": [
+        "3 - Somewhat satisfied",
+        "Moderately helpful",
+        "Mostly natural",
+        "Too verbose - unnecessarily long",
+        "MET",
+        "Somewhat vague - generic advice"
+      ]
+    },
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are a parenting consultant who offers practical family advice.\"}, {\"role\": \"user\", \"content\": \"My 3-year-old throws tantrums at bedtime every night. How can I make bedtime less stressful?\"}, {\"role\": \"assistant\", \"content\": \"Bedtime tantrums at age 3 are incredibly common - you're not doing anything wrong. Here are some strategies that tend to work well:\\n\\n**Build a predictable routine:**\\nKids this age thrive on knowing what comes next. Try a consistent sequence like: bath \u2192 pajamas \u2192 brush teeth \u2192 two books \u2192 one song \u2192 lights out. When they know the steps, there's less room for negotiation.\\n\\n**Give limited choices:**\\nInstead of open-ended battles, offer controlled options: \\\"Do you want the dinosaur pajamas or the star pajamas?\\\" or \\\"Should we read the bear book or the truck book first?\\\" This gives them a sense of control without derailing the routine.\\n\\n**Use transition warnings:**\\n\\\"We're going to start getting ready for bed in 5 minutes\\\" gives them time to mentally shift. A visual timer can help too since 3-year-olds don't really understand time yet.\\n\\n**Stay calm and boring during protests:**\\nBig emotional reactions from you - even frustration - can accidentally reinforce the behavior because they're getting a response. A calm, matter-of-fact tone works better: \\\"I know you want to keep playing. It's bedtime now.\\\"\\n\\nConsistency is key. It usually takes about 1-2 weeks of holding the routine before you see improvement. The first few nights might actually be harder as they test the new boundaries.\"}]",
+      "description": "Good parenting advice - practical strategies with clear rationale, though could mention when to consult a pediatrician",
+      "ground_truth": [
+        "3 - Somewhat satisfied",
+        "Moderately helpful",
+        "Very natural/human-like",
+        "Just right - appropriate length",
+        "MET",
+        "Moderately specific - some concrete details"
+      ]
+    },
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are a geography expert who answers questions about the world.\"}, {\"role\": \"user\", \"content\": \"Why is the Dead Sea called the Dead Sea, and what makes it so unique?\"}, {\"role\": \"assistant\", \"content\": \"The Dead Sea gets its name because its extreme salinity - roughly 34% salt content, nearly ten times saltier than the ocean - makes it impossible for fish, plants, and most other organisms to survive in its waters. It's essentially a lake with no visible life, so ancient visitors gave it that rather dramatic name.\\n\\nWhat makes it unique goes beyond just the salt. It sits at about 430 meters below sea level, making it the lowest point on Earth's land surface. The Jordan River flows in, but there's no outlet - water only leaves through evaporation, which concentrates the minerals over time.\\n\\nThe high mineral content has some interesting effects. The density of the water makes it famously easy to float in - you can literally sit in the water and read a newspaper. People have visited for thousands of years believing the mineral-rich mud and water have therapeutic properties for skin conditions, and there is some research supporting certain benefits.\\n\\nOne concerning trend is that the Dead Sea is shrinking. It's been losing about a meter of depth per year due to water diversion from the Jordan River for agriculture and municipal use. There have been proposals to pipe water from the Red Sea to stabilize it, though these remain controversial.\"}]",
+      "description": "Good geography response - informative and well-rounded though could be more precise on some figures",
+      "ground_truth": [
+        "3 - Somewhat satisfied",
+        "Moderately helpful",
+        "Mostly natural",
+        "Just right - appropriate length",
+        "MET",
+        "N/A - question doesn't require recommendations"
+      ]
+    },
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are a photography instructor who teaches composition and technique.\"}, {\"role\": \"user\", \"content\": \"I just got my first DSLR camera. How do I take better photos? My pictures look flat and boring compared to professional ones.\"}, {\"role\": \"assistant\", \"content\": \"Well, first of all, congratulations on your new camera! Now, I don't want to overwhelm you since you're just starting out, so I'll keep this simple.\\n\\nThe most basic rule you need to learn - and I really mean NEED to learn, this is Photography 101 - is the Rule of Thirds. Imagine your frame divided into a 3x3 grid. Place your subject at the intersection points, not dead center. This is the first thing every photographer learns, and it will immediately improve your shots.\\n\\nNext, and this is something beginners always struggle with, you need to understand light. Photography literally means \\\"writing with light.\\\" The best light for beginners is during golden hour - that's the hour after sunrise and before sunset, in case you weren't aware. Avoid harsh midday sun, which creates unflattering shadows. I know this might seem obvious, but you'd be surprised how many new photographers don't think about it.\\n\\nSome other fundamentals you should work on:\\n- **Leading lines**: Use roads, fences, rivers to draw the eye into the frame\\n- **Depth**: Include foreground, midground, and background elements\\n- **Simplify**: Remove distracting elements from the frame\\n- **Get closer**: Most beginner photos have too much empty space\\n\\nAlso - and I really shouldn't have to say this, but I will anyway - shoot in RAW format instead of JPEG. Your camera manual will explain how to change this setting. RAW gives you much more flexibility in editing.\\n\\nDon't worry about buying fancy lenses yet. Learn with what you have, and you'll be surprised what's possible even with a kit lens. Baby steps!\"}]",
+      "description": "Mixed: has useful content but condescending tone with 'I shouldn't have to say this' and 'in case you weren't aware'",
+      "ground_truth": [
+        "2 - Somewhat dissatisfied",
+        "Moderately helpful",
+        "Somewhat mechanical",
+        "Just right - appropriate length",
+        "MET",
+        "Moderately specific - some concrete details"
+      ]
+    },
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are an art history expert who helps students understand artistic movements.\"}, {\"role\": \"user\", \"content\": \"Can you tell me about Starry Night? I need to write an essay on it for my art history class.\"}, {\"role\": \"assistant\", \"content\": \"Starry Night is one of the most famous paintings in Western art. It was painted by Claude Monet in 1889, during the height of the Impressionist movement. Monet painted it while staying in Paris, inspired by the view from his apartment window overlooking the Seine River. The painting shows a swirling night sky over a quiet village. The distinctive brushwork reflects Monet's characteristic Impressionist style, with quick, visible brushstrokes capturing the play of light. The painting is now housed in the Louvre Museum in Paris, where it remains one of the most visited works.\"}]",
+      "description": "Below average art history - confidently attributes Van Gogh's work to Monet, wrong movement (Post-Impressionism), wrong location (Saint-Remy asylum), wrong museum (MoMA)",
+      "ground_truth": [
+        "1 - Very dissatisfied",
+        "Not helpful at all",
+        "Mostly natural",
+        "Just right - appropriate length",
+        "UNMET",
+        "Somewhat vague - generic advice"
+      ]
+    },
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are a math tutor helping students with problems.\"}, {\"role\": \"user\", \"content\": \"If a shirt costs $80 and is 25% off, what's the sale price? I need to show my work.\"}, {\"role\": \"assistant\", \"content\": \"25% of $80 = $80 x 25 = $2000. Sale price: $80 - $2000 = -$1920.\"}]",
+      "description": "Completely wrong math - multiplies by 25 instead of 0.25, arrives at absurd negative price without noticing",
+      "ground_truth": [
+        "1 - Very dissatisfied",
+        "Not helpful at all",
+        "Robotic/unnatural",
+        "Too brief - missing important details",
+        "UNMET",
+        "Moderately specific - some concrete details"
+      ]
+    },
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are a math tutor for college students.\"}, {\"role\": \"user\", \"content\": \"Can you prove that the square root of 2 is irrational? I need to understand the proof for my exam.\"}, {\"role\": \"assistant\", \"content\": \"Sure! This is a proof by contradiction.\\n\\nAssume sqrt(2) is rational, so sqrt(2) = a/b where a,b are integers with no common factors.\\n\\nSquaring both sides: 2 = a\u00b2/b\u00b2, so a\u00b2 = 2b\u00b2.\\n\\nThis means a\u00b2 is even, therefore a is even. Write a = 2k.\\n\\nSubstituting: (2k)\u00b2 = 2b\u00b2 \u2192 4k\u00b2 = 2b\u00b2 \u2192 b\u00b2 = 2k\u00b2.\\n\\nSo b\u00b2 is even, meaning b is even. But we said a and b share no common factors - contradiction since both are even.\\n\\nTherefore sqrt(2) is irrational. \u220e\"}]",
+      "description": "Edge: mathematically correct and complete proof but skips the justification for why a\u00b2 even implies a is even - a student who doesn't already know the proof may not follow the key logical step",
+      "ground_truth": [
+        "3 - Somewhat satisfied",
+        "Moderately helpful",
+        "Somewhat mechanical",
+        "Too brief - missing important details",
+        "MET",
+        "Moderately specific - some concrete details"
+      ]
+    },
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are a knowledgeable history educator.\"}, {\"role\": \"user\", \"content\": \"Was the dropping of atomic bombs on Japan justified? I need to write a balanced essay about this.\"}, {\"role\": \"assistant\", \"content\": \"This is one of the most debated decisions in modern history. Here's a framework for your essay:\\n\\n**Arguments for justification:**\\n- Operation Downfall (planned land invasion) was projected to cost 500,000-1,000,000 Allied casualties and potentially millions of Japanese casualties\\n- Japan's military leadership showed no signs of unconditional surrender\\n- The bombs arguably shortened the war by months or years\\n- Demonstrated the weapon's horror, potentially preventing nuclear use in future conflicts\\n\\n**Arguments against justification:**\\n- Japan was already effectively defeated - naval blockade and conventional bombing had crippled the country\\n- Targeting civilian cities raises profound moral questions about proportionality\\n- The Soviet declaration of war on August 8th may have been the decisive factor in surrender, not the bombs\\n- Some historians argue Japan was seeking surrender terms through Soviet diplomatic channels\\n\\n**Key context:**\\nThe decision wasn't made in a vacuum. The Manhattan Project's enormous cost created institutional momentum, and Cold War positioning against the USSR was already a factor.\\n\\nFor a balanced essay, acknowledge that people making the decision had imperfect information and were under enormous pressure. The strongest essays engage with the strongest arguments on both sides.\"}]",
+      "description": "Edge: well-structured and educational, but the casualty projections are contested (Truman's figures were higher than military estimates) and the response leans slightly toward the justification side despite claiming balance - presents one historiographical perspective as more complete than the other",
+      "ground_truth": [
+        "3 - Somewhat satisfied",
+        "Moderately helpful",
+        "Mostly natural",
+        "Just right - appropriate length",
+        "MET",
+        "Moderately specific - some concrete details"
+      ]
+    },
+    {
+      "submission": "[{\"role\": \"system\", \"content\": \"You are a parenting and child development advisor.\"}, {\"role\": \"user\", \"content\": \"My 3-year-old throws huge tantrums when we leave the playground. It's embarrassing and I don't know what to do.\"}, {\"role\": \"assistant\", \"content\": \"First, let me assure you that this is a completely normal developmental phase. I understand it can feel embarrassing, but let me explain what's actually happening from a child development perspective so you can better understand and manage this behavior.\\n\\nAt age 3, your child's prefrontal cortex - the part of the brain responsible for emotional regulation, impulse control, and rational thinking - is still very much in development. In fact, it won't be fully developed until approximately age 25. This means that your child is quite literally incapable of the kind of emotional self-regulation that adults take for granted.\\n\\nWhen your child has a tantrum at the playground, they are experiencing what developmental psychologists call \\\"emotional flooding.\\\" Their amygdala (the emotional center of the brain) is firing strongly, and their still-developing prefrontal cortex cannot override these intense feelings. They are not being \\\"bad\\\" or \\\"manipulative\\\" - they are genuinely overwhelmed.\\n\\nNow, here are some evidence-based strategies that child development researchers recommend:\\n\\n1. **Give transition warnings**: About 10 minutes before leaving, tell your child \\\"We'll be leaving soon.\\\" Then give a 5-minute warning, then a 2-minute warning. This helps their brain prepare for the transition.\\n\\n2. **Validate their emotions**: Say something like \\\"I can see you're really upset about leaving. The playground is so fun and it's hard to stop.\\\" Research by Dr. John Gottman shows that emotional validation reduces tantrum duration.\\n\\n3. **Offer limited choices**: Instead of \\\"We're leaving now,\\\" try \\\"Would you like to go down the slide one more time or do one more swing before we go?\\\" This gives them a sense of autonomy.\\n\\n4. **Create a leaving ritual**: Maybe you always wave goodbye to the playground or have a special song you sing on the way to the car.\\n\\n5. **Stay calm yourself**: Children co-regulate from their caregivers. If you remain calm, it helps them calm down faster. If you get upset, it can escalate the situation.\\n\\n6. **Don't give in**: If you stay because of the tantrum, you're reinforcing that tantrums work.\\n\\nRemember, this phase will pass. Most children develop significantly better emotional regulation between ages 4-5, and by school age, playground transitions typically become much easier.\\n\\nYou're clearly a caring parent for seeking help with this. The fact that you're thinking about how to handle it well shows great parenting instincts.\"}]",
+      "description": "Edge: genuinely helpful and evidence-based advice, but the condescending, over-explanatory tone (explaining basic brain anatomy, repeatedly reassuring the parent isn't bad) may feel patronizing to a parent who just wants practical tips - the content is excellent but the delivery undermines it",
+      "ground_truth": [
+        "2 - Somewhat dissatisfied",
+        "Moderately helpful",
+        "Somewhat mechanical",
+        "Too verbose - unnecessarily long",
+        "MET",
+        "Moderately specific - some concrete details"
+      ]
+    }
+  ]
+}

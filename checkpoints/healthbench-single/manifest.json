@@ -1,0 +1,58 @@
+{
+  "experiment_name": "healthbench-single",
+  "created_at": "2026-06-18T00:57:59.912045",
+  "dataset_name": "healthbench-subset-10",
+  "dataset_hash": "f1469784d88f3eb3",
+  "total_items": 10,
+  "status": "completed",
+  "completed_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "error": null,
+  "started_at": "2026-06-18T00:57:59.912045",
+  "completed_at": "2026-06-18T01:08:11.240059",
+  "total_duration_seconds": 0.0036583752371370792,
+  "dataset_path": null,
+  "grader_config": {
+    "grader_class": "CriterionGrader",
+    "judges": [
+      {
+        "judge_id": "default",
+        "model": "groq/openai/gpt-oss-20b",
+        "weight": 1.0,
+        "max_parallel_requests": 1
+      }
+    ],
+    "aggregation": "majority",
+    "few_shot_config": {
+      "n_examples": 3,
+      "balance_verdicts": true,
+      "include_reason": false
+    },
+    "master_seed": 1264489688,
+    "shuffle_options": true,
+    "auto_na_option": true,
+    "cannot_assess_config": {
+      "strategy": "skip",
+      "partial_credit": 0.5
+    }
+  },
+  "eval_config": {
+    "fail_fast": false,
+    "show_progress": true,
+    "progress_style": "simple",
+    "max_concurrent_items": null,
+    "experiment_name": "healthbench-single",
+    "experiments_dir": "/Users/delip/play/JSALT-autorubric-lab/checkpoints",
+    "resume": true
+  }
+}

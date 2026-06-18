@@ -1,0 +1,65 @@
+{
+  "experiment_name": "essays-ensemble",
+  "created_at": "2026-06-18T01:08:11.247953",
+  "dataset_name": "industrial-revolution-essay-grading",
+  "dataset_hash": "b21147d2650d5119",
+  "total_items": 11,
+  "status": "completed",
+  "completed_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "error": null,
+  "started_at": "2026-06-18T01:08:11.247953",
+  "completed_at": "2026-06-18T01:09:06.991955",
+  "total_duration_seconds": 55.74400574993342,
+  "dataset_path": null,
+  "grader_config": {
+    "grader_class": "CriterionGrader",
+    "judges": [
+      {
+        "judge_id": "gpt-oss-20b",
+        "model": "groq/openai/gpt-oss-20b",
+        "weight": 1.0,
+        "max_parallel_requests": 1
+      },
+      {
+        "judge_id": "llama-70b",
+        "model": "groq/llama-3.3-70b-versatile",
+        "weight": 1.0,
+        "max_parallel_requests": 1
+      }
+    ],
+    "aggregation": "majority",
+    "few_shot_config": {
+      "n_examples": 3,
+      "balance_verdicts": true,
+      "include_reason": false
+    },
+    "master_seed": 151221007,
+    "shuffle_options": true,
+    "auto_na_option": true,
+    "cannot_assess_config": {
+      "strategy": "skip",
+      "partial_credit": 0.5
+    }
+  },
+  "eval_config": {
+    "fail_fast": false,
+    "show_progress": true,
+    "progress_style": "simple",
+    "max_concurrent_items": null,
+    "experiment_name": "essays-ensemble",
+    "experiments_dir": "/Users/delip/play/JSALT-autorubric-lab/checkpoints",
+    "resume": true
+  }
+}

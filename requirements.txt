@@ -1,0 +1,4 @@
+autorubric>=1.5.2
+nest_asyncio
+pandas
+python-dotenv

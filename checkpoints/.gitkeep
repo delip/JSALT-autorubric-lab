@@ -1,0 +1,3 @@
+# Cached eval checkpoints land here (one dir per run: essays-single, essays-ensemble,
+# essays-test-baseline, essays-test-fewshot, healthbench-single, charm-single).
+# Generate with: python scripts/build_checkpoints.py  (needs GROQ_API_KEY)
